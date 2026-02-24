@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SpendWise AI - ניהול פיננסי חכם</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header & AI Insight -->
+        <header>
+            <div class="ai-insight-bubble glass-card">
+                <div class="ai-icon">
+                    <i data-lucide="sparkles" size="24" color="#0a0a0c"></i>
+                </div>
+                <div class="ai-message">
+                    <p id="ai-text">היום צמצמת בהוצאות על תחבורה, כל הכבוד!</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Budget Meter -->
+        <main>
+            <section class="budget-meter-container">
+                <div class="meter-ring">
+                    <div class="meter-content">
+                        <span class="meter-value" id="budget-remaining">₪2,450</span>
+                        <span class="meter-label">נותרו החודש</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mini Stats -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px;">
+                <div class="glass-card" style="text-align: center;">
+                    <p style="color: var(--text-secondary); font-size: 0.8rem;">הוצאות היום</p>
+                    <p style="font-size: 1.2rem; font-weight: 700;">₪124</p>
+                </div>
+                <div class="glass-card" style="text-align: center;">
+                    <p style="color: var(--text-secondary); font-size: 0.8rem;">חיסכון ליעד</p>
+                    <p style="font-size: 1.2rem; font-weight: 700; color: var(--accent-green);">₪850</p>
+                </div>
+            </div>
+
+            <!-- Smart Timeline -->
+            <section class="timeline-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <h3>פעולות אחרונות</h3>
+                    <span style="color: var(--accent-blue); font-size: 0.9rem;">ראה הכל</span>
+                </div>
+                <div id="timeline-list">
+                    <div class="timeline-item glass-card">
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <div style="background: rgba(255,255,255,0.1); padding: 8px; border-radius: 12px;">
+                                <i data-lucide="shopping-bag" size="20"></i>
+                            </div>
+                            <div>
+                                <p style="font-weight: 600;">זארה</p>
+                                <p style="font-size: 0.8rem; color: var(--text-secondary);">היום, 14:20</p>
+                            </div>
+                        </div>
+                        <div style="text-align: left;">
+                            <p style="font-weight: 700;">₪350</p>
+                            <span class="tag tag-want">פינוק</span>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item glass-card">
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <div style="background: rgba(255,255,255,0.1); padding: 8px; border-radius: 12px;">
+                                <i data-lucide="fuel" size="20"></i>
+                            </div>
+                            <div>
+                                <p style="font-weight: 600;">דלק - פז</p>
+                                <p style="font-size: 0.8rem; color: var(--text-secondary);">אתמול, 18:45</p>
+                            </div>
+                        </div>
+                        <div style="text-align: left;">
+                            <p style="font-weight: 700;">₪220</p>
+                            <span class="tag tag-need">הוצאה חיונית</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn" style="background: none; border: none; color: var(--text-secondary);">
+                <i data-lucide="home" color="var(--accent-blue)"></i>
+            </button>
+            <button class="nav-btn" style="background: none; border: none; color: var(--text-secondary);">
+                <i data-lucide="pie-chart"></i>
+            </button>
+            
+            <button class="fab" id="open-input-btn">
+                <i data-lucide="plus" size="32"></i>
+            </button>
+            
+            <button class="nav-btn" style="background: none; border: none; color: var(--text-secondary);">
+                <i data-lucide="target"></i>
+            </button>
+            <button class="nav-btn" style="background: none; border: none; color: var(--text-secondary);">
+                <i data-lucide="user"></i>
+            </button>
+        </nav>
+
+        <!-- Input Hub Overlay -->
+        <div class="input-hub-overlay" id="input-hub">
+            <div class="input-container">
+                <h2 style="margin-bottom: 24px; text-align: center;">מה ההוצאה החדשה?</h2>
+                <input type="text" class="smart-input" id="smart-input-field" placeholder="למשל: '50 שקל על דלק'..." autofocus>
+                
+                <div style="margin-top: 32px; display: flex; justify-content: center; gap: 24px;">
+                    <button id="record-btn" style="width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 2px solid var(--accent-red); color: white; display: flex; align-items: center; justify-content: center;">
+                        <i data-lucide="mic" size="32"></i>
+                    </button>
+                </div>
+
+                <p style="margin-top: 24px; color: var(--text-secondary); text-align: center; font-size: 0.9rem;">
+                    לחץ על ה-X בפינה כדי לסגור
+                </p>
+                <button id="close-input-btn" style="position: absolute; top: 40px; right: 20px; background: none; border: none; color: white;">
+                    <i data-lucide="x" size="32"></i>
+                </button>
+            </div>
+            
+            <!-- Quick Confirmation Pop-up -->
+            <div id="ai-confirm-popup" class="glass-card" style="position: absolute; bottom: 100px; left: 20px; right: 20px; display: none; border: 2px solid var(--accent-green); animation: slideUp 0.3s ease-out;">
+                <p style="font-weight: 600; margin-bottom: 12px;" id="confirm-msg">זיהיתי 50₪ על דלק, לאשר?</p>
+                <div style="display: flex; gap: 12px;">
+                    <button id="btn-confirm" style="flex: 1; padding: 12px; border-radius: 12px; background: var(--accent-green); color: black; font-weight: 700; border: none;">אישור מהיר</button>
+                    <button id="btn-undo" style="padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.1); color: white; border: none;">ביטול</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
